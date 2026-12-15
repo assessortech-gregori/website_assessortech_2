@@ -13,7 +13,7 @@ O site é organizado pelas perguntas que a gestão faz. Cada solução mostra a 
 2. Rode `node build.mjs` (Node 20 ou mais novo, sem dependências).
 3. Confira em `python -m http.server 4173` e abra `http://localhost:4173/`.
 
-Nunca edite à mão o que o build gera: `index.html`, `servicos.html`, `demos.html`, `privacidade.html`, `404.html`, `solucoes/`, `plataformas/`, `sitemap.xml`, `robots.txt`. O build apaga e recria `solucoes/` e `plataformas/`.
+Nunca edite à mão o que o build gera: `index.html`, `privacidade.html`, `404.html`, `solucoes/`, `plataformas/`, `sitemap.xml`, `robots.txt` e os redirecionamentos (`servicos.html`, `demos.html`, `plataformas/index.html`). O build apaga e recria `solucoes/` e `plataformas/`.
 
 ## Onde fica cada coisa
 
@@ -25,7 +25,7 @@ Nunca edite à mão o que o build gera: `index.html`, `servicos.html`, `demos.ht
 | `src/cenas.mjs` | Perguntas e gráficos do console do topo (dados de demonstração) |
 | `src/solucao.mjs` | Cartão e página de cada solução |
 | `src/blocos.mjs` | Desenho de cada formato de bloco do portal |
-| `src/paginas.mjs` | Catálogo, plataformas, serviços, demos, privacidade e 404 |
+| `src/paginas.mjs` | Catálogo, página de cada plataforma, privacidade e 404 |
 | `src/layout.mjs` | Cabeçalho, rodapé, formulário de contato e `<head>` |
 | `src/og.html` | Origem da imagem de compartilhamento `assets/img/og.png` |
 | `assets/css/site.css` | Todo o visual, com os tokens no `:root` |
@@ -40,6 +40,9 @@ Nunca edite à mão o que o build gera: `index.html`, `servicos.html`, `demos.ht
 
 ## Regras
 
+- Um site só. A página inicial tem todas as seções e o menu rola até elas (`MENU` em `src/layout.mjs`). Página separada só existe para o catálogo e para o detalhe de uma solução ou de uma plataforma. Não crie página que repita uma seção do início.
+- A solução principal de uma plataforma (`principal` em `PRODUTOS`) não tem página própria: o conteúdo dela está na página da plataforma.
+- Endereço que deixou de existir vira redirecionamento em `mudou`, no `build.mjs`.
 - Links e arquivos sempre relativos (`raizDe` em `src/layout.mjs`). O site roda em subpasta no GitHub Pages.
 - Número inventado só no console do topo e no chat da seção de IA, sempre com o selo de demonstração visível.
 - Seção leva só o título: sem eyebrow e sem parágrafo de preenchimento. Cada informação aparece num lugar só.

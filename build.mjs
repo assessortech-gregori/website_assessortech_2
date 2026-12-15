@@ -3,9 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './conteudo/site.mjs';
 import { SOLUCOES, produtosComModulos } from './src/dados.mjs';
+import { raizDe } from './src/layout.mjs';
 import { home } from './src/home.mjs';
 import { paginaSolucao } from './src/solucao.mjs';
-import { catalogo, plataformas, paginaProduto, servicos, demos, privacidade, erro404 } from './src/paginas.mjs';
+import { catalogo, paginaProduto, privacidade, erro404 } from './src/paginas.mjs';
 
 const raiz = path.dirname(fileURLToPath(import.meta.url));
 const GERADAS = ['solucoes', 'plataformas'];
@@ -15,19 +16,30 @@ for (const pasta of GERADAS) fs.rmSync(path.join(raiz, pasta), { recursive: true
 const paginas = {
   'index.html': home(),
   'solucoes/index.html': catalogo(),
-  'plataformas/index.html': plataformas(),
-  'servicos.html': servicos(),
-  'demos.html': demos(),
   'privacidade.html': privacidade(),
   '404.html': erro404(),
 };
-for (const s of SOLUCOES) paginas[s.url] = paginaSolucao(s);
+for (const s of SOLUCOES) if (!s.semPagina) paginas[s.url] = paginaSolucao(s);
 for (const p of produtosComModulos) paginas[`plataformas/${p.id}.html`] = paginaProduto(p);
 
 for (const [caminho, html] of Object.entries(paginas)) {
   const destino = path.join(raiz, caminho);
   fs.mkdirSync(path.dirname(destino), { recursive: true });
   fs.writeFileSync(destino, html);
+}
+
+const mudou = {
+  'servicos.html': 'index.html#servicos',
+  'demos.html': 'index.html#demos',
+  'plataformas/index.html': 'index.html#plataformas',
+};
+for (const s of SOLUCOES) if (s.semPagina) mudou[`solucoes/${s.cod}.html`] = s.url;
+for (const [caminho, destino] of Object.entries(mudou)) {
+  const para = raizDe(caminho) + destino;
+  fs.writeFileSync(
+    path.join(raiz, caminho),
+    `<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<title>AssessorTech</title>\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${para}">\n<link rel="canonical" href="${SITE.url}${destino.replace(/^index\.html/, '').replace(/#.*$/, '')}">\n</head>\n<body><p><a href="${para}">Esta página mudou de lugar. Continuar.</a></p></body>\n</html>\n`
+  );
 }
 
 const hoje = new Date().toISOString().slice(0, 10);

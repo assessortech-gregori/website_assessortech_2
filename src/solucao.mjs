@@ -29,7 +29,7 @@ export function paginaSolucao(s) {
   const resto = s.blocos.filter((b) => !ehNumeros(b));
   const faq = s.blocos.find(ehFaq);
   const rel = relacionadas(s);
-  const grupoHref = s.sistema ? `${r}solucoes/?grupo=${s.grupoId}` : s.produto ? `${r}plataformas/${s.produto.id}.html` : `${r}servicos.html`;
+  const grupoHref = s.sistema ? `${r}solucoes/?grupo=${s.grupoId}` : s.produto ? `${r}plataformas/${s.produto.id}.html` : `${r}index.html#servicos`;
   const servico = s.tipo === 'servico';
 
   const jsonld = [

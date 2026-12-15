@@ -138,21 +138,24 @@
     });
   });
 
-  const indice = $('[data-indice]');
-  if (indice && observa) {
-    const elos = $$('a', indice);
+  const elos = $$('.nav__links a').filter((a) => a.getAttribute('href').charAt(0) === '#');
+  if (elos.length && observa) {
     const io = new IntersectionObserver(
       (entradas) =>
         entradas.forEach((en) => {
-          if (!en.isIntersecting) return;
-          elos.forEach((a) => {
-            if (a.hash === '#' + en.target.id) a.setAttribute('aria-current', 'true');
-            else a.removeAttribute('aria-current');
-          });
+          const elo = elos.find((a) => a.hash === '#' + en.target.id);
+          if (!elo) return;
+          if (en.isIntersecting) {
+            elos.forEach((a) => a.removeAttribute('aria-current'));
+            elo.setAttribute('aria-current', 'true');
+          } else elo.removeAttribute('aria-current');
         }),
-      { rootMargin: '-30% 0px -60% 0px' }
+      { rootMargin: '-45% 0px -50% 0px' }
     );
-    $$('.demo').forEach((d) => io.observe(d));
+    elos.forEach((a) => {
+      const alvo = doc.getElementById(a.hash.slice(1));
+      if (alvo) io.observe(alvo);
+    });
   }
 
   const con = $('[data-console]');

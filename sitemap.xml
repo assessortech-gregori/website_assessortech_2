@@ -2,9 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.assessortech.com.br/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.assessortech.com.br/plataformas/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.assessortech.com.br/servicos.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.assessortech.com.br/demos.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.assessortech.com.br/privacidade.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/analise-contabil.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/crm-simples.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -69,7 +66,6 @@
   <url><loc>https://www.assessortech.com.br/solucoes/suprimentos-connectware.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/tabelas-federais-e-cfop-connectware-app.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/ai-gateway-connectware.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.assessortech.com.br/solucoes/connectware-suite.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/aplicativos-connectware-suite.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/integracao-connectware-suite.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/inteligencia-connectware-suite.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -93,7 +89,6 @@
   <url><loc>https://www.assessortech.com.br/solucoes/compromissos.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/conciliacao-bancaria-e-revisao-de-contas.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/contabilidade-lancamentos-razao-e-balancete.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.assessortech.com.br/solucoes/contaflowsync-ia.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/contas-bancarias-e-open-finance.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/ingestao-de-documentos.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.assessortech.com.br/solucoes/integracao-com-erp.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>

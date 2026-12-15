@@ -190,7 +190,7 @@ function plataformas() {
             .filter((m) => m.cod !== p.principal)
             .slice(0, i === 0 ? 6 : 4)
             .map((m) => `<span>${e(m.nome)}</span>`)
-            .join('')}${p.modulos.length > (i === 0 ? 7 : 4) ? `<span>+${p.modulos.length - (i === 0 ? 7 : 4)}</span>` : ''}</span>
+            .join('')}${p.modulos.length > (i === 0 ? 6 : 4) ? `<span>+${p.modulos.length - (i === 0 ? 6 : 4)}</span>` : ''}</span>
           <span class="link-seta">Conhecer ${ico.seta}</span>
         </a>
       </li>`
@@ -292,7 +292,7 @@ function servicos() {
         )
         .join('\n      ')}
     </ul>
-    <p class="serv__nota" data-revelar><b>É escritório contábil?</b> <a class="link-seta" href="servicos.html#escritorios">Ver serviços para escritórios ${ico.seta}</a></p>
+    <p class="serv__nota" data-revelar><b>É escritório contábil?</b> <a class="link-seta" href="${porCod['plano-de-consultoria-para-escritorios-contabeis'].url}">Ver o plano para escritórios ${ico.seta}</a></p>
   </div>
 </section>`;
 }
@@ -300,11 +300,8 @@ function servicos() {
 function demos() {
   return `<section class="demos" id="demos">
   <div class="wrap">
-    <header class="cabeca cabeca--lado" data-revelar>
-      <div>
-        <h2 class="titulo">Painéis de verdade. Pode clicar.</h2>
-      </div>
-      <a class="link-seta" href="demos.html">Ver as ${DEMOS.length} demos ${ico.seta}</a>
+    <header class="cabeca" data-revelar>
+      <h2 class="titulo">Painéis de verdade. Pode clicar.</h2>
     </header>
     <div class="janela" data-demos data-revelar>
       <div class="janela__abas" role="tablist" aria-label="Demos">

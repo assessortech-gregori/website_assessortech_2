@@ -48,6 +48,14 @@ export const SOLUCOES = bruto.map((s) => {
   };
 });
 
+for (const p of PRODUTOS) {
+  const s = p.principal && SOLUCOES.find((x) => x.cod === p.principal);
+  if (s) {
+    s.url = `plataformas/${p.id}.html`;
+    s.semPagina = true;
+  }
+}
+
 const faltando = Object.keys(MAPA).filter((c) => !SOLUCOES.some((s) => s.cod === c));
 if (faltando.length) throw new Error(`Classificadas mas ausentes do catálogo: ${faltando.join(', ')}`);
 
@@ -57,6 +65,6 @@ export const doGrupo = (g) => SOLUCOES.filter((s) => s.grupoId === g);
 export const BI = doTipo('bi');
 export const SERVICOS = doTipo('servico');
 export const sistemasComBI = SISTEMAS.map((s) => ({ ...s, solucoes: BI.filter((b) => b.grupoId === s.id) })).filter((s) => s.solucoes.length);
-export const produtosComModulos = PRODUTOS.map((p) => ({ ...p, modulos: doGrupo(p.id) }));
+export const produtosComModulos = PRODUTOS.map((p) => ({ ...p, modulos: doGrupo(p.id).filter((m) => m.cod !== p.principal) }));
 
 export const TOTAL = SOLUCOES.length;

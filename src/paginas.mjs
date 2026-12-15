@@ -1,8 +1,8 @@
-import { SITE, AREAS, SISTEMAS, PRODUTOS, DEMOS } from '../conteudo/site.mjs';
-import { SOLUCOES, TOTAL, BI, porCod, produtosComModulos, sistemasComBI } from './dados.mjs';
-import { pagina, raizDe, chamada, contatoBloco } from './layout.mjs';
+import { SITE, AREAS, SISTEMAS, PRODUTOS } from '../conteudo/site.mjs';
+import { SOLUCOES, TOTAL, BI, porCod, sistemasComBI } from './dados.mjs';
+import { pagina, raizDe, chamada } from './layout.mjs';
 import { cartao } from './solucao.mjs';
-import { bloco } from './blocos.mjs';
+import { bloco, ehNumeros } from './blocos.mjs';
 import { e, ico, pontos, plural } from './util.mjs';
 
 const cabecaPagina = ({ titulo, texto, extra = '' }) => `<section class="pg-hero">
@@ -71,43 +71,6 @@ ${chamada(r, { titulo: 'Não achou o que procura?' })}`;
   });
 }
 
-export function plataformas() {
-  const caminho = 'plataformas/index.html';
-  const r = raizDe(caminho);
-  const corpo = `${cabecaPagina({
-    titulo: 'Quando o ERP não cobre, <span>a plataforma completa.</span>',
-  })}
-<section class="prod-lista">
-  <div class="wrap">
-    ${produtosComModulos
-      .map(
-        (p) => `<article class="prod-linha" id="${p.id}" data-revelar>
-      <div class="prod-linha__texto">
-        <p><span class="tag">${e(p.fabricante)}${p.parceiro ? ' · parceiro' : ''}</span></p>
-        <h2 class="titulo">${e(p.nome)}</h2>
-        <p class="lead">${e(p.chamada)}</p>
-        <a class="btn btn--azul" href="${r}plataformas/${p.id}.html">Conhecer o ${e(p.nome)} ${ico.seta}</a>
-      </div>
-      <div class="prod-linha__modulos bolha">
-        <h3>${p.modulos.length} ${p.rotulo}</h3>
-        <ul>${p.modulos.map((m) => `<li><a href="${r}${m.url}">${e(m.nome)}</a></li>`).join('')}</ul>
-      </div>
-    </article>`
-      )
-      .join('\n    ')}
-  </div>
-</section>
-${chamada(r, { titulo: 'Qual plataforma faz sentido para você?' })}`;
-  return pagina({
-    caminho,
-    titulo: 'Plataformas',
-    descricao: 'Connectware Suite, Connectware App, Connectware Analytics, ContaFlow App e ERP TDS: software que completa o sistema de gestão, implantado pela AssessorTech.',
-    secao: 'plataformas',
-    classe: 'p-plataformas',
-    corpo,
-  });
-}
-
 export function paginaProduto(p) {
   const caminho = `plataformas/${p.id}.html`;
   const r = raizDe(caminho);
@@ -117,7 +80,7 @@ export function paginaProduto(p) {
   const tds = p.id === 'erp-tds';
   const corpo = `<section class="sol-hero">
   <div class="wrap">
-    <nav class="trilha" aria-label="Você está em"><a href="${r}plataformas/">Plataformas</a><span aria-hidden="true">/</span><span>${e(p.nome)}</span></nav>
+    <nav class="trilha" aria-label="Você está em"><a href="${r}index.html#plataformas">Plataformas</a><span aria-hidden="true">/</span><span>${e(p.nome)}</span></nav>
     <div class="sol-hero__grade">
       <div>
         <p class="sol-hero__tags"><span class="tag">${e(p.fabricante)}${p.parceiro ? ' · parceiro' : ''}</span><span class="tag tag--neutra">${p.modulos.length} ${p.rotulo}</span></p>
@@ -125,7 +88,7 @@ export function paginaProduto(p) {
         <p class="lead">${e(p.descricao)}</p>
         <div class="hero__acoes">
           <a class="btn btn--azul" href="${r}index.html#contato">Quero conhecer ${ico.seta}</a>
-          ${principal ? `<a class="btn btn--linha" href="${r}${principal.url}">Visão geral completa</a>` : ''}
+          <a class="btn btn--linha" href="${SITE.whats}" target="_blank" rel="noopener">${ico.whats} WhatsApp</a>
         </div>
       </div>
       <aside class="sol-hero__lado">
@@ -138,6 +101,7 @@ export function paginaProduto(p) {
         }
       </aside>
     </div>
+    ${principal ? principal.blocos.filter(ehNumeros).map((b) => bloco(b)).join('\n') : ''}
   </div>
 </section>
 <div class="wrap sol-corpo">
@@ -168,6 +132,7 @@ export function paginaProduto(p) {
   </section>`
       : ''
   }
+  ${principal ? principal.blocos.filter((b) => !ehNumeros(b)).map((b) => bloco(b)).join('\n  ') : ''}
 </div>
 ${chamada(r, { titulo: `Quer ver o ${e(p.nome)} funcionando?` })}`;
   return pagina({
@@ -176,117 +141,6 @@ ${chamada(r, { titulo: `Quer ver o ${e(p.nome)} funcionando?` })}`;
     descricao: p.descricao,
     secao: 'plataformas',
     classe: 'p-solucao',
-    corpo,
-  });
-}
-
-export function servicos() {
-  const caminho = 'servicos.html';
-  const r = raizDe(caminho);
-  const achar = (s, titulo) => s.blocos.find((b) => b.titulo === titulo);
-  const linha = (verbo, s, blocoTitulo, resumo) => {
-    const b = achar(s, blocoTitulo);
-    return `<article class="serv-linha" id="${s.cod}" data-revelar>
-      <header>
-        <span class="serv__verbo">${verbo}</span>
-        <h2 class="titulo">${e(s.nome)}</h2>
-        ${s.dor ? `<figure class="dor bolha"><figcaption>A dor que resolve</figcaption><blockquote>“${e(s.dor)}”</blockquote></figure>` : ''}
-        <p class="serv-linha__resumo">${resumo}</p>
-        <a class="btn btn--linha" href="${r}${s.url}">Ver o serviço completo ${ico.seta}</a>
-      </header>
-      ${b ? bloco(b, s.cod + '-') : ''}
-    </article>`;
-  };
-  const plano = porCod['plano-de-consultoria-para-empresas'];
-  const evo = porCod['evolucao-continua'];
-  const dc = porCod['data-control-managed-intelligence'];
-  const esc = porCod['plano-de-consultoria-para-escritorios-contabeis'];
-  const dom = porCod['dominio-a-decisao-escritorios'];
-  const corpo = `${cabecaPagina({
-    titulo: 'Depois que o projeto termina, <span>quem cuida?</span>',
-    extra: `<ul class="serv-indice">
-      <li><a href="#${plano.cod}"><b>Manter</b>Plano de Consultoria${ico.baixo}</a></li>
-      <li><a href="#${evo.cod}"><b>Construir</b>Evolução Contínua${ico.baixo}</a></li>
-      <li><a href="#${dc.cod}"><b>Operar</b>Data Control${ico.baixo}</a></li>
-      <li><a href="#escritorios"><b>Contabilidade</b>Para escritórios${ico.baixo}</a></li>
-    </ul>`,
-  })}
-<section class="serv-lista">
-  <div class="wrap">
-    ${linha('Manter', plano, 'Níveis do plano', 'Valor fixo mensal. Não é banco de horas: o monitoramento, a manutenção e o acompanhamento continuam mesmo quando tudo roda sem erro.')}
-    ${linha('Construir', evo, 'Pacotes de desenvolvimento', 'Horas mensais para o backlog que você prioriza. As horas não usadas ficam disponíveis por até 3 meses.')}
-    ${linha('Operar', dc, 'Números em destaque', 'A AssessorTech monitora cargas, qualidade e custos, trata incidentes e presta contas todo mês. Os dados continuam sendo da sua empresa.')}
-  </div>
-</section>
-<section class="serv-diferenca">
-  <div class="wrap">
-    <div class="serv-diferenca__caixa bolha" data-revelar>
-      <h2 class="titulo titulo--p">Qual a diferença entre o plano e o pacote de horas?</h2>
-      <p>O Plano de Consultoria mantém a estrutura funcionando e acompanha a gestão, com valor fixo. O pacote de desenvolvimento serve para construir coisas novas, com horas. Os dois se complementam.</p>
-    </div>
-  </div>
-</section>
-<section class="serv-lista serv-lista--esc" id="escritorios">
-  <div class="wrap">
-    <header class="cabeca" data-revelar>
-      <h2 class="titulo">Para escritórios contábeis: da emissão de guia ao serviço consultivo.</h2>
-      <p class="lead">Controle da carteira, auditorias e painéis com a marca do escritório, sem montar um time de dados.</p>
-    </header>
-    ${linha('Manter', esc, 'Níveis do plano', 'Muitos escritórios começam pela gestão interna e sobem de nível quando passam a entregar painéis aos clientes.')}
-    ${linha('Aplicar IA', dom, 'Três camadas, uma ideia', 'O DW e as telas rodam no servidor do escritório. A IA e as telas só leem os dados, e cada arquivo enviado a um cliente leva só a empresa dele.')}
-  </div>
-</section>
-${contatoBloco(r, { titulo: 'Vamos desenhar o serviço para a sua empresa?', texto: 'O diagnóstico de entrada mostra o que já existe, o que dá para aproveitar e por onde começar.' })}`;
-  return pagina({
-    caminho,
-    titulo: 'Serviços e consultoria',
-    descricao: 'Plano de Consultoria com valor fixo, pacote de horas de desenvolvimento e operação gerenciada da base de dados. Para empresas e para escritórios contábeis.',
-    secao: 'servicos',
-    classe: 'p-servicos',
-    corpo,
-  });
-}
-
-export function demos() {
-  const caminho = 'demos.html';
-  const r = raizDe(caminho);
-  const corpo = `${cabecaPagina({
-    titulo: 'Painéis de verdade. <span>Pode clicar.</span>',
-    texto: 'Dados de demonstração. Filtre, clique nas barras, troque de página.',
-  })}
-<section class="demos-pg">
-  <div class="wrap demos-pg__grade">
-    <nav class="demos-pg__indice" aria-label="Demos" data-indice>
-      ${DEMOS.map((d, i) => `<a href="#${d.id}"${i === 0 ? ' aria-current="true"' : ''}><span>${String(i + 1).padStart(2, '0')}</span>${e(d.titulo)}</a>`).join('\n      ')}
-    </nav>
-    <div class="demos-pg__lista">
-      ${DEMOS.map(
-        (d) => `<article class="demo" id="${d.id}">
-        <header>
-          <div>
-            <h2 class="titulo titulo--p">${e(d.titulo)}</h2>
-            <p>${e(d.texto)}</p>
-          </div>
-          <a class="link-seta" href="${d.url}" target="_blank" rel="noopener">Tela cheia ${ico.setaCima}</a>
-        </header>
-        <div class="janela">
-          <div class="janela__tela">
-            <div class="janela__espera">${pontos}<p>Carregando o painel do Power BI</p></div>
-            <iframe title="${e(d.titulo)}" data-src="${d.url}" allowfullscreen loading="lazy"></iframe>
-          </div>
-        </div>
-      </article>`
-      ).join('\n      ')}
-    </div>
-  </div>
-</section>
-${chamada(r, { titulo: 'Quer um painel desses para a sua empresa?' })}`;
-  return pagina({
-    caminho,
-    titulo: 'Demos interativas',
-    descricao: 'Sete painéis interativos do Power BI: contábil e orçamento, RH, comercial, suprimentos, ponto de equilíbrio, preço de venda e dados do IBGE.',
-    secao: 'demos',
-    classe: 'p-demos',
     corpo,
   });
 }

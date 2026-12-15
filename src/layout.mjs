@@ -4,16 +4,15 @@ import { e, ico } from './util.mjs';
 export const raizDe = (caminho) => '../'.repeat(caminho.split('/').length - 1);
 
 const MENU = [
-  ['solucoes/', 'Soluções', 'solucoes'],
-  ['plataformas/', 'Plataformas', 'plataformas'],
-  ['servicos.html', 'Serviços', 'servicos'],
-  ['demos.html', 'Demos', 'demos'],
+  ['sistemas', 'Sistemas'],
+  ['plataformas', 'Plataformas'],
+  ['ia', 'IA'],
+  ['servicos', 'Serviços'],
+  ['demos', 'Demos'],
 ];
 
-function nav(r, secao) {
-  const links = MENU.map(
-    ([href, nome, id]) => `<a href="${r}${href}"${id === secao ? ' aria-current="page"' : ''}>${nome}</a>`
-  ).join('');
+function nav(r, secao, inicio) {
+  const links = MENU.map(([id, nome]) => `<a href="${inicio}#${id}"${id === secao ? ' aria-current="true"' : ''}>${nome}</a>`).join('');
   return `<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="nav" data-nav>
   <div class="nav__barra">
@@ -23,21 +22,21 @@ function nav(r, secao) {
     </a>
     <nav class="nav__links" aria-label="Principal">${links}</nav>
     <div class="nav__fim">
-      <a class="nav__portal" href="${SITE.portal}" target="_blank" rel="noopener">Portal ${ico.setaCima}</a>
-      <a class="btn btn--azul btn--p" href="${r}index.html#contato">Falar com a gente</a>
+      <a class="nav__portal" href="${r}solucoes/"${secao === 'solucoes' ? ' aria-current="page"' : ''}>Catálogo</a>
+      <a class="btn btn--azul btn--p" href="${inicio}#contato">Falar com a gente</a>
       <button class="nav__menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">${ico.menu}${ico.fechar}</button>
     </div>
   </div>
   <div class="nav__gaveta" id="gaveta" hidden>
     <nav aria-label="Menu">${links}
-      <a href="${SITE.portal}" target="_blank" rel="noopener">Portal de soluções ${ico.setaCima}</a>
+      <a href="${r}solucoes/">Catálogo de soluções</a>
     </nav>
-    <a class="btn btn--azul" href="${r}index.html#contato">Falar com a gente</a>
+    <a class="btn btn--azul" href="${inicio}#contato">Falar com a gente</a>
   </div>
 </header>`;
 }
 
-function rodape(r) {
+function rodape(r, inicio) {
   return `<footer class="rodape">
   <div class="wrap rodape__grade">
     <div class="rodape__marca">
@@ -52,13 +51,12 @@ function rodape(r) {
         <a href="${SITE.whats}" target="_blank" rel="noopener" aria-label="WhatsApp">${ico.whats}</a>
       </div>
     </div>
-    <nav aria-label="Soluções">
-      <h2>Soluções</h2>
+    <nav aria-label="Catálogo">
+      <h2>Catálogo</h2>
       <a href="${r}solucoes/?tipo=bi">BI pronto para o seu ERP</a>
       <a href="${r}solucoes/?tipo=software">Software</a>
-      <a href="${r}servicos.html">Serviços e consultoria</a>
-      <a href="${r}demos.html">Demos interativas</a>
-      <a href="${r}solucoes/">Catálogo completo</a>
+      <a href="${r}solucoes/?tipo=servico">Serviços e consultoria</a>
+      <a href="${r}solucoes/">Todas as soluções</a>
     </nav>
     <nav aria-label="Plataformas">
       <h2>Plataformas</h2>
@@ -82,6 +80,7 @@ function rodape(r) {
 
 export function pagina({ caminho, titulo, descricao, corpo, secao = '', classe = '', jsonld = [], indexar = true }) {
   const r = raizDe(caminho);
+  const inicio = caminho === 'index.html' ? '' : `${r}index.html`;
   const url = SITE.url + (caminho === 'index.html' ? '' : caminho.replace(/index\.html$/, ''));
   const tituloFinal = caminho === 'index.html' ? titulo : `${titulo} · AssessorTech`;
   const desc = descricao || SITE.descricao;
@@ -113,11 +112,11 @@ ${indexar ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="${classe}" data-raiz="${r}">
-${nav(r, secao)}
+${nav(r, secao, inicio)}
 <main id="conteudo">
 ${corpo}
 </main>
-${rodape(r)}
+${rodape(r, inicio)}
 <script defer src="${r}assets/js/site.js"></script>
 </body>
 </html>

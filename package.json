@@ -1,0 +1,9 @@
+{
+  "name": "website-assessortech",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "python -m http.server 4173"
+  }
+}

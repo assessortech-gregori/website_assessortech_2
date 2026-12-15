@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Imagem de compartilhamento</title>
+<style>
+@font-face{font-family:'Red Hat Display';src:url('../assets/fonts/red-hat-display-latin-wght-normal.woff2') format('woff2');font-weight:300 900}
+@font-face{font-family:'Red Hat Mono';src:url('../assets/fonts/red-hat-mono-latin-wght-normal.woff2') format('woff2');font-weight:300 700}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:#2A62A6;color:#fff;font-family:'Red Hat Display',sans-serif;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}
+body::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1.4px,transparent 1.7px);background-size:28px 28px;-webkit-mask-image:radial-gradient(110% 100% at 90% 0%,#000 0%,transparent 72%)}
+body::after{content:'';position:absolute;right:-180px;top:-260px;width:820px;height:820px;border-radius:27% 27% 5% 27%;background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,0) 62%)}
+header,main,footer{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:16px;font-weight:800;font-size:34px;letter-spacing:-.025em}
+header span{display:grid;place-items:center;width:64px;height:64px;background:#fff;border-radius:18px 18px 5px 18px}
+header img{width:36px}
+h1{font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.035em}
+h1 em{display:block;font-style:normal;color:#C3E873}
+footer{display:flex;align-items:center;gap:18px;font:500 22px 'Red Hat Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+footer i{display:flex;gap:8px}
+footer b{width:11px;height:11px;border-radius:50%;background:#97C93B}
+</style>
+</head>
+<body>
+<header><span><img src="../assets/img/logo.png" alt=""></span>AssessorTech</header>
+<main><h1>Seu ERP já sabe a resposta. <em>A gente faz ele falar.</em></h1></main>
+<footer><i><b></b><b></b><b></b></i>BI, software e IA para a gestão</footer>
+</body>
+</html>

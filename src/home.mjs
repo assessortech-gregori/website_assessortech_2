@@ -89,7 +89,7 @@ function fluxo() {
     },
     {
       nome: 'Organização',
-      texto: 'Os dados vão para uma base própria. O sistema principal segue leve.',
+      texto: 'Uma base própria, fora do ERP, em três camadas: do dado bruto (bronze) ao indicador (ouro).',
       vinheta: `<div class="v-camadas"><span>Ouro</span><span>Prata</span><span>Bronze</span></div>`,
     },
     {
@@ -99,8 +99,8 @@ function fluxo() {
     },
     {
       nome: 'Inteligência',
-      texto: 'Modelos, medidas e IA, com as permissões de cada pessoa.',
-      vinheta: `<div class="v-ia"><span class="bolha">${pontos}</span><em>${ico.cadeado} somente leitura</em></div>`,
+      texto: 'Indicadores calculados e IA. Cada pessoa vê só o que pode ver.',
+      vinheta: `<div class="v-ia"><span class="bolha">${pontos}</span><em>${ico.cadeado} só consulta</em></div>`,
     },
     {
       nome: 'Decisão',
@@ -135,7 +135,7 @@ function sistemas() {
       s.logo ? `<span class="sis__marca"><img src="assets/img/sistemas/${s.logo}.webp" alt="${e(s.nome)}" height="26" loading="lazy">${s.rotulo ? `<span aria-hidden="true">${e(s.rotulo)}</span>` : ''}</span>` : `<span>Outro sistema</span>`
     }<small>${s.solucoes.length}</small></button>`;
   const painel = (s, i) => `<div class="sis__painel" role="tabpanel" id="painel-${s.id}" aria-labelledby="aba-${s.id}"${i === 0 ? '' : ' hidden'}>
-        <p class="sis__resumo"><b>${plural(s.solucoes.length, 'painel pronto', 'painéis prontos')}</b> ${s.id === 'qualquer' ? 'para qualquer sistema contábil' : `para ${e(s.nome)}`}</p>
+        <p class="sis__resumo"><b>${plural(s.solucoes.length, 'módulo de BI', 'módulos de BI')}</b> ${s.id === 'qualquer' ? 'para qualquer sistema contábil' : `para ${e(s.nome)}`}</p>
         <ul class="sis__lista">
           ${s.solucoes
             .map(
@@ -203,18 +203,18 @@ function plataformas() {
 
 function ia() {
   const garantias = [
-    [ico.consulta, 'A IA escolhe a consulta, nunca escreve SQL', 'As perguntas são respondidas com consultas prontas do servidor de dados.'],
-    [ico.cadeado, 'Somente leitura', 'A IA e as telas não escrevem no ERP nem na base de dados.'],
-    [ico.olho, 'Cada pessoa vê só o que pode ver', 'O isolamento por empresa, unidade e usuário é garantido no banco, não só na tela.'],
-    [ico.registro, 'O número chega com a fonte', 'A consulta executada acompanha a resposta, para a equipe conferir de onde veio.'],
-    [ico.limite, 'Consumo sob controle', 'Limites mensal e diário de uso, e cada chamada registrada.'],
-    [ico.rede, 'Na rede da empresa', 'A plataforma roda no seu servidor, perto do ERP. As consultas não saem da rede.'],
+    [ico.consulta, 'A IA não improvisa o cálculo', 'Ela responde escolhendo entre consultas já montadas, em vez de criar a conta na hora.'],
+    [ico.cadeado, 'Só consulta, não altera', 'A IA e as telas não gravam nada no ERP nem na base de dados.'],
+    [ico.olho, 'Cada pessoa vê só o que pode ver', 'A separação por empresa, unidade e usuário vale para a IA também: ela vê só o que quem pergunta pode ver.'],
+    [ico.registro, 'O número chega com a fonte', 'Cada resposta mostra de onde o número saiu, para a equipe conferir.'],
+    [ico.limite, 'Consumo sob controle', 'Limite de uso por mês e por dia, e cada uso fica registrado.'],
+    [ico.rede, 'Dentro da empresa', 'A plataforma roda num servidor da própria empresa, e as consultas não saem de lá.'],
   ];
   return `<section class="ia" id="ia">
   <div class="wrap ia__grade">
     <div class="ia__texto">
       <header class="cabeca" data-revelar>
-        <h2 class="titulo">IA nos dados da empresa, sem abrir o banco.</h2>
+        <h2 class="titulo">IA nos dados da empresa, sem perder o controle.</h2>
         <p class="lead">Você pergunta em português e recebe a resposta com os números do seu sistema.</p>
       </header>
       <ul class="ia__garantias">
@@ -237,12 +237,12 @@ function ia() {
             <tr><th scope="row">Fornecedor C</th><td>R$ 371 mil</td></tr>
           </tbody>
         </table>
-        <p class="chat__consulta">${ico.consulta}<span><small>Consulta usada</small>compras_por_fornecedor · mês atual</span></p>
+        <p class="chat__consulta">${ico.consulta}<span><small>De onde veio</small>Compras por fornecedor · mês atual</span></p>
       </div>
       <ul class="chat__selos">
-        <li>${ico.cadeado} Somente leitura</li>
-        <li>${ico.olho} Escopo: Unidade Matriz</li>
-        <li>${ico.registro} Chamada registrada</li>
+        <li>${ico.cadeado} Só consulta</li>
+        <li>${ico.olho} Você vê: Unidade Matriz</li>
+        <li>${ico.registro} Uso registrado</li>
       </ul>
     </div>
   </div>
@@ -264,13 +264,13 @@ function servicos() {
       verbo: 'Construir',
       s: evo,
       nome: 'Evolução Contínua',
-      pontos: ['De 8 a 40 horas por mês', 'Backlog estimado e priorizado por você', 'Relatório mensal de horas e entregas'],
+      pontos: ['De 8 a 40 horas por mês', 'Demandas estimadas em horas, na ordem que você define', 'Relatório mensal de horas e entregas'],
     },
     {
       verbo: 'Operar',
       s: dc,
       nome: 'Data Control & Managed Intelligence',
-      pontos: ['Camadas Bronze, Prata e Ouro', 'Indicadores certificados, com dono', 'Alertas quando uma carga falha'],
+      pontos: ['Um número só para todas as áreas', 'Aviso quando a atualização dos dados falha', 'Cada perfil vê só o que deve ver'],
     },
   ];
   return `<section class="serv" id="servicos">

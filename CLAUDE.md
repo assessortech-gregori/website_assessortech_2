@@ -46,6 +46,8 @@ Nunca edite à mão o que o build gera: `index.html`, `privacidade.html`, `404.h
 - Links e arquivos sempre relativos (`raizDe` em `src/layout.mjs`). O site roda em subpasta no GitHub Pages.
 - Número inventado só no console do topo e no chat da seção de IA, sempre com o selo de demonstração visível.
 - Seção leva só o título: sem eyebrow e sem parágrafo de preenchimento. Cada informação aparece num lugar só.
+- Quem lê é gestor, não técnico. Sem SQL, banco, carga, backlog ou nome de camada solto: diga o que a pessoa ganha.
+- BI é módulo, nunca "pronto". Cada empresa tem as suas regras de negócio, e a implantação é consultoria.
 - Sem emoji. Ícones são os SVG de `src/util.mjs`.
 - Sem comentário no código.
 - Fontes servidas pelo próprio site (`assets/fonts`). Sem CDN, sem analytics, sem cookie.
@@ -60,7 +62,7 @@ Nunca edite à mão o que o build gera: `index.html`, `privacidade.html`, `404.h
 - Os três pontos verdes do logo marcam o console, o chat e o estado "pensando".
 - Ritmo de fundo: topo azul, corpo claro, uma seção escura (IA) e rodapé escuro.
 - Gráficos: uma série, uma cor. Destaque por tom mais forte, nunca por cor nova. Texto sempre na cor de texto. Cada gráfico leva uma tabela equivalente para leitor de tela.
-- Tom de voz: direto e próximo. "A gente entrega", "Conta o problema", "Pode clicar". Use o nome que o BI usa (resultado líquido, margem líquida).
+- Tom de voz: direto e próximo. "A gente entrega", "Traga a pergunta", "Pode clicar". Use o nome que o BI usa (resultado líquido, margem líquida).
 
 ## Imagens
 

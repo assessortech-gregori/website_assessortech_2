@@ -53,7 +53,7 @@ function rodape(r, inicio) {
     </div>
     <nav aria-label="Catálogo">
       <h2>Catálogo</h2>
-      <a href="${r}solucoes/?tipo=bi">BI pronto para o seu ERP</a>
+      <a href="${r}solucoes/?tipo=bi">Módulos de BI para o seu ERP</a>
       <a href="${r}solucoes/?tipo=software">Software</a>
       <a href="${r}solucoes/?tipo=servico">Serviços e consultoria</a>
       <a href="${r}solucoes/">Todas as soluções</a>
@@ -123,12 +123,12 @@ ${rodape(r, inicio)}
 `;
 }
 
-export function contatoBloco(r, { titulo = 'Conta o problema.<br>A gente responde rápido.', texto } = {}) {
+export function contatoBloco(r, { titulo = 'Traga a pergunta.<br>A gente acha a resposta.', texto } = {}) {
   return `<section class="contato" id="contato">
   <div class="wrap contato__grade">
     <div class="contato__texto" data-revelar>
       <h2 class="titulo">${titulo}</h2>
-      <p class="lead">${texto || 'Diga o sistema que você usa e a pergunta que hoje ninguém responde rápido.'}</p>
+      <p class="lead">${texto || 'Diga o sistema que você usa e o que a diretoria precisa saber.'}</p>
       <ul class="contato__canais">
         <li><a href="${SITE.whats}" target="_blank" rel="noopener">${ico.whats}<span><small>WhatsApp</small>Conversar agora</span></a></li>
         <li><a href="${SITE.foneHref}">${ico.fone}<span><small>Telefone</small>${SITE.fone}</span></a></li>

@@ -2,7 +2,7 @@ export const SITE = {
   nome: 'AssessorTech',
   url: 'https://www.assessortech.com.br/',
   descricao:
-    'Painéis, integrações e IA que respondem o que a diretoria pergunta. BI pronto para o seu ERP, plataformas Connectware e ContaFlow e consultoria de dados. Flores da Cunha, RS.',
+    'Painéis, integrações e IA que respondem o que a diretoria pergunta. Módulos de BI para o seu ERP, plataformas Connectware e ContaFlow e consultoria de dados. Flores da Cunha, RS.',
   email: 'contato@assessortech.com.br',
   fone: '54 3196 8474',
   foneHref: 'tel:+555431968474',
@@ -81,7 +81,7 @@ export const PRODUTOS = [
     id: 'connectware-analytics',
     nome: 'Connectware Analytics',
     fabricante: 'Connectware',
-    chamada: 'Coleta os documentos fiscais e audita o XML contra o que foi lançado, sem abrir portas na rede.',
+    chamada: 'Coleta os documentos fiscais e audita o XML contra o que foi lançado, sem expor a rede da empresa.',
     descricao:
       'Aplicativo para Windows que coleta sozinho os documentos fiscais e os dados dos seus sistemas e organiza tudo numa base local, sem abrir portas na sua rede.',
     rotulo: 'aplicativos',
@@ -235,7 +235,6 @@ export const CLIENTES = [
   ['toli', 'Toli Distribuidora'],
   ['ramarim', 'Calçados Ramarim'],
   ['rexfort', 'Rexfort'],
-  ['jopemar', 'Jopemar'],
   ['express', 'Express Restaurantes'],
   ['fva', 'FVA'],
   ['sular', 'Sular Móveis'],

@@ -64,7 +64,7 @@ ${chamada(r, { titulo: 'Não achou o que procura?' })}`;
   return pagina({
     caminho,
     titulo: 'Catálogo de soluções',
-    descricao: `${TOTAL} soluções de BI, software e consultoria: painéis prontos para Focco, Promob, TDS, Protheus, Datasul, Domínio e JBSoft, plataformas Connectware e ContaFlow.`,
+    descricao: `${TOTAL} soluções de BI, software e consultoria: módulos de BI para Focco, Promob, TDS, Protheus, Datasul, Domínio e JBSoft, plataformas Connectware e ContaFlow.`,
     secao: 'solucoes',
     classe: 'p-catalogo',
     corpo,
@@ -127,7 +127,7 @@ export function paginaProduto(p) {
   ${
     tds
       ? `<section class="bloco" data-revelar>
-    <h2 class="bloco__titulo">BI pronto para quem já usa o ERP TDS</h2>
+    <h2 class="bloco__titulo">Módulos de BI para quem já usa o ERP TDS</h2>
     <div class="cat__grade">${BI.filter((b) => b.grupoId === 'tds').map((b) => cartao(b, r)).join('\n')}</div>
   </section>`
       : ''

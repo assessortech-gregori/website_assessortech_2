@@ -123,7 +123,7 @@ ${rodape(r, inicio)}
 `;
 }
 
-export function contatoBloco(r, { titulo = 'Conte o que a diretoria precisa saber e qual sistema você usa.', texto } = {}) {
+export function contatoBloco(r, { titulo = 'Vamos conversar sobre os números da sua empresa.', texto } = {}) {
   return `<section class="contato" id="contato">
   <div class="wrap contato__grade">
     <div class="contato__texto" data-revelar>

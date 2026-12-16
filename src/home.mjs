@@ -12,7 +12,7 @@ function hero() {
   <div class="wrap hero__grade">
     <div class="hero__texto">
       <h1 class="display">Seu ERP já sabe a resposta. <span>A gente faz ele falar.</span></h1>
-      <p class="lead">Painéis, integrações e IA que respondem o que a diretoria pergunta.</p>
+      <p class="lead">Painéis, integrações e IA que respondem as perguntas de quem decide.</p>
       <div class="hero__acoes">
         <a class="btn btn--claro" href="#contato">Falar com a gente ${ico.seta}</a>
         <a class="btn btn--vidro" href="solucoes/">Explorar ${TOTAL} soluções</a>

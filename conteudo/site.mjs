@@ -2,7 +2,7 @@ export const SITE = {
   nome: 'AssessorTech',
   url: 'https://www.assessortech.com.br/',
   descricao:
-    'Painéis, integrações e IA que respondem o que a diretoria pergunta. Módulos de BI para o seu ERP, plataformas Connectware e ContaFlow e consultoria de dados. Flores da Cunha, RS.',
+    'Painéis, integrações e IA que respondem as perguntas de quem decide. Módulos de BI para o seu ERP, plataformas Connectware e ContaFlow e consultoria de dados. Flores da Cunha, RS.',
   email: 'contato@assessortech.com.br',
   fone: '54 3196 8474',
   foneHref: 'tel:+555431968474',

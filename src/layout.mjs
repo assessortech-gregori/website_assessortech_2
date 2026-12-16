@@ -123,12 +123,12 @@ ${rodape(r, inicio)}
 `;
 }
 
-export function contatoBloco(r, { titulo = 'Traga a pergunta.<br>A gente acha a resposta.', texto } = {}) {
+export function contatoBloco(r, { titulo = 'Conte o que a diretoria precisa saber e qual sistema você usa.', texto } = {}) {
   return `<section class="contato" id="contato">
   <div class="wrap contato__grade">
     <div class="contato__texto" data-revelar>
       <h2 class="titulo">${titulo}</h2>
-      <p class="lead">${texto || 'Diga o sistema que você usa e o que a diretoria precisa saber.'}</p>
+      ${texto ? `<p class="lead">${texto}</p>` : ''}
       <ul class="contato__canais">
         <li><a href="${SITE.whats}" target="_blank" rel="noopener">${ico.whats}<span><small>WhatsApp</small>Conversar agora</span></a></li>
         <li><a href="${SITE.foneHref}">${ico.fone}<span><small>Telefone</small>${SITE.fone}</span></a></li>

@@ -62,7 +62,7 @@ Nunca edite à mão o que o build gera: `index.html`, `privacidade.html`, `404.h
 - Os três pontos verdes do logo marcam o console, o chat e o estado "pensando".
 - Ritmo de fundo: topo azul, corpo claro, uma seção escura (IA) e rodapé escuro.
 - Gráficos: uma série, uma cor. Destaque por tom mais forte, nunca por cor nova. Texto sempre na cor de texto. Cada gráfico leva uma tabela equivalente para leitor de tela.
-- Tom de voz: direto e próximo. "A gente entrega", "Traga a pergunta", "Pode clicar". Use o nome que o BI usa (resultado líquido, margem líquida).
+- Tom de voz: direto e próximo. "A gente entrega", "Pode clicar". Use o nome que o BI usa (resultado líquido, margem líquida).
 
 ## Imagens
 
